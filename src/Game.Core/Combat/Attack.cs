@@ -11,10 +11,6 @@ public class Attack
 
     public void DoDamage(IDamageable target)
     {
-        if (!target.IsAlive)
-        {
-            return;
-        }
         target.TakeDamage(Damage);
     }
     

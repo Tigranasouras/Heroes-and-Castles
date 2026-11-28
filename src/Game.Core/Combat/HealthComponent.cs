@@ -8,6 +8,11 @@ public class HealthComponent
 
     public HealthComponent(double health)
     {
+        if (health < 0) //Ensures no starting negative health
+        {
+            health = 0;
+        }
+        
         CurrentHealth = health;
     }
 
@@ -17,11 +22,11 @@ public class HealthComponent
 
     public void TakeDamage(double damage)
     {
-        if (damage <= 0)
+        if (!double.IsFinite(damage) || damage <= 0 || !IsAlive)
         {
             return;
         }
-        CurrentHealth = Math.Max(0, CurrentHealth - Math.Abs(damage));
+        CurrentHealth = Math.Max(0, CurrentHealth - damage);
     }
     
 }

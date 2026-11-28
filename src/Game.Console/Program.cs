@@ -1,7 +1,9 @@
 ﻿using Game.Core.Combat;
 
-Brute brutus = new Brute(200);
-Archer henry = new Archer(100);
+Monster brute = new Monster(100, new Attack(70));
+Table table = new Table(60);
 
-Console.WriteLine($"Brutus HP: {brutus.Health.CurrentHealth}");
-Console.WriteLine($"Henry HP: {henry.Health.CurrentHealth}");
+brute.Attacking(table);
+
+Console.WriteLine($"Brute HP: {brute.Health.CurrentHealth}");
+Console.WriteLine($"Table HP: {table.Health.CurrentHealth}");

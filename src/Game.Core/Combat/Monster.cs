@@ -3,7 +3,7 @@ namespace Game.Core.Combat;
 public class Monster : IDamageable
 {
     public HealthComponent Health {get; }
-    public Attack EventAttack { get;}
+    private Attack EventAttack { get;}
 
     public Monster(double startHealth, Attack attack){ //pass into constructor
         Health = new HealthComponent(startHealth);

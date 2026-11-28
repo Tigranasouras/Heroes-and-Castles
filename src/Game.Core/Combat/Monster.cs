@@ -3,11 +3,11 @@ namespace Game.Core.Combat;
 public class Monster : IDamageable
 {
     public HealthComponent Health {get; }
-    private Attack EventAttack { get;}
+    private readonly Attack _attack; //prevets field from being reassigned outside iitializatio or construction
 
     public Monster(double startHealth, Attack attack){ //pass into constructor
         Health = new HealthComponent(startHealth);
-        EventAttack = attack;
+        _attack = attack;
     } 
 
 
@@ -25,7 +25,7 @@ public class Monster : IDamageable
             return; //can't attack if we're dead
         }
 
-        EventAttack.DoDamage(target);
+        _attack.DoDamage(target);
     }
 
     

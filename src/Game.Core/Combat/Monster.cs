@@ -10,23 +10,19 @@ public class Monster : IDamageable
         EventAttack = attack;
     } 
 
-    public bool IsAlive => Health.CurrentHealth > 0 ;
 
     public void TakeDamage(double damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
         Health.TakeDamage(damage);
     }
+    public bool IsAlive => Health.IsAlive;
 
 
     public void Attacking(IDamageable target)
     {
-        if (!target.IsAlive)
+        if (!IsAlive)
         {
-            return; //can't attack a dead person
+            return; //can't attack if we're dead
         }
 
         EventAttack.DoDamage(target);

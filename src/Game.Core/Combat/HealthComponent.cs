@@ -11,11 +11,17 @@ public class HealthComponent
         CurrentHealth = health;
     }
 
+    public bool IsAlive => CurrentHealth > 0 ;
+
+
 
     public void TakeDamage(double damage)
     {
-        CurrentHealth = Math.Max(0, CurrentHealth - damage);
-        Console.WriteLine("I've been attacked!");
+        if (damage <= 0)
+        {
+            return;
+        }
+        CurrentHealth = Math.Max(0, CurrentHealth - Math.Abs(damage));
     }
     
 }
